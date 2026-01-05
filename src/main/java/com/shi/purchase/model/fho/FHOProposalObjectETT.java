@@ -1,0 +1,167 @@
+package com.shi.purchase.model.fho;
+
+import java.util.List;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementWrapper;
+import javax.xml.bind.annotation.XmlTransient;
+
+import com.shi.purchase.ckyc.CkycDetails;
+import com.shi.purchase.model.AddlDisc;
+
+import lombok.Data;
+@XmlAccessorType(XmlAccessType.FIELD)
+@Data
+public class FHOProposalObjectETT {
+	
+	@XmlTransient
+	private String aadharYN;
+	@XmlTransient
+	private String gstIdYN;
+	@XmlTransient
+	private String panReqYN;
+	@XmlElement(name="PortabilityOtherReason")
+	private String portabilityOtherReason;
+	@XmlElement(name="PortabilityReason")
+	private String portabilityReason;
+	@XmlElement(name="PreviousPolicyDtls")
+	private String previousPolicyDtls;
+	@XmlElement(name="ProposalFormNo")
+	private String propsalFormNo;
+	@XmlElement(name="EIANumber")
+	private String eiaNumber;
+	@XmlElement(name="CustCatg")
+	private String custCatg;
+	@XmlElement(name="CustType")
+	private String custType;
+	@XmlElement(name="AadharYN_Yes")
+	private Integer adharYN_Yes;
+	@XmlElement(name="AadharYN_No")
+	private Integer aadharYN_No;
+	@XmlElement(name="AadharEnrollmentNo")
+	private String aadharEnrollmentNo;
+	@XmlElement(name="AadharCard")
+	private String aadharCard;
+	@XmlElement(name="GSTID")
+	private String gstId;
+	@XmlElement(name="GSTIDYN_Yes")
+	private Integer gstIdYN_Yes;
+	@XmlElement(name="GSTIDYN_No")
+	private Integer gstIdYN_No;
+	@XmlElement(name="CustId")
+	private String custId;
+	@XmlElement(name="FirstName")
+	private String firstName;
+	@XmlElement(name="LastName")
+	private String lastName;
+	@XmlElement(name="Gender")
+	private String gender;
+	@XmlElement(name="Address1")
+	private String address1;
+	@XmlElement(name="Address2")
+	private String address2;
+	private String address3;
+	@XmlElement(name="State")
+	private Integer state;
+	@XmlElement(name="City")
+	private String city;
+	@XmlElement(name="DateOfBirth")
+	private String dateOfBirth;
+	@XmlElement(name="ResiAddres1")
+	private String resiAddres1;
+	@XmlElement(name="ResiAddres2")
+	private String resiAddres2;
+	private String resiAddres3;
+	@XmlElement(name="ResiState")
+	private Integer resiState;
+	@XmlElement(name="ResiCity")
+	private String resiCity;
+	@XmlElement(name="ResiPinCode")
+	private String resiPinCode;
+	@XmlElement(name="ResiArea")
+	private String resiArea;
+	@XmlElement(name="ResiDistrict")
+	private String resiDistrict;
+	@XmlElement(name="ResiSubDistrict")
+	private String resiSubDistrict;
+	@XmlElement(name="ResiRuralUrban")
+	private Integer resiRuralUrban;
+	@XmlElement(name="MobileNo")
+	private String mobileNo;
+	@XmlElement(name="MailId")
+	private String mailId;
+	@XmlElement(name="PolFmDt")
+	private String polFmDt;
+	@XmlElement(name="PolToDt")
+	private String polToDt;
+	@XmlElement(name="IntMdryCode")
+	private String intMdryCode;
+	@XmlElement(name="FFCode")
+	private String ffCode;
+	@XmlElement(name="DivnCode")
+	private String divnCode;
+	@XmlElement(name="District")
+	private String district;
+	@XmlElement(name="Pincode")
+	private String pincode;
+	@XmlElement(name="RuralUrban")
+	private Integer ruralUrban;
+	@XmlElement(name="SocialYN")
+	private String socialYN;
+	@XmlElement(name="Questionnaire")
+	private String questionnaire;
+	@XmlElement(name="SubDistrict")
+	private String subDistrict;
+	@XmlElement(name="Area")
+	private String area;
+	@XmlElement(name="PanNo")
+	private String panNo;
+	@XmlElement(name="PanReqYN_Yes")
+	private Integer panReqYN_Yes;
+	@XmlElement(name="PanReqYN_No")
+	private Integer panReqYN_No;
+	@XmlElement(name="ProposerOccupation")
+	private String proposerOccupation;
+	@XmlElement(name="ProposerAnnualIncome")
+	private String proposerAnnualIncome;
+	@XmlElement(name="ProposerBank")
+	ProposerBank proposerBank;
+	@XmlElementWrapper(name = "ProposerNominee") 
+	@XmlElement(name="ProposerNomineeDetail")
+	private List<ProposerNomineeDetail> proposerNominee;
+	@XmlElement(name="Scheme")
+	private String scheme;
+	@XmlElement(name="Zone")
+	private String zone;
+	@XmlElement(name="Period")
+	private String period;
+	@XmlElement(name="SumInsured")
+	private String sumInsured;
+	@XmlElement(name="AddOnCvrSec1YN")
+	private String addOnCvrSec1YN;
+	@XmlElement(name="Deduction")
+	private String deduction;
+	@XmlElement(name="InstallmentYN")
+	private String installmentYN;
+	@XmlElement(name="InstallMethod")
+	private String installMethod;
+	@XmlElement(name="PhysicalCopyYN")
+	private String physicalCopyYN;
+	@XmlElement(name="CkycYN")
+	private String ckycYN;
+	@XmlElement(name="CkycNumber")
+	private String ckycNumber;
+	@XmlTransient
+	private CkycDetails ckycDetails;
+	@XmlElementWrapper(name = "RiskInfo") 
+	@XmlElement(name="FHONEWProposalRiskETT")
+	private List<FHOProposalRiskETT> riskInfo;
+	@XmlElementWrapper(name = "AdditionalDiscount") 
+	@XmlElement(name="AddlDisc")
+	private List<AddlDisc> additionalDiscount;
+
+	
+
+}

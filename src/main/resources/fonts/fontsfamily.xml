@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fontFamilies>
+<fontFamily name="TimesNewRoman">
+        <!-- Normal Arial Font -->
+        <normal><![CDATA[fonts/TimesNewRoman/timesnewroman.ttf]]></normal> <!-- location of the nornal font on resource folder -->
+      <bold><![CDATA[fonts/TimesNewRoman/timesnewromanbold.ttf]]></bold>
+      
+        <!-- Is font is embedded in PDF -->
+        <pdfEmbedded><![CDATA[true]]></pdfEmbedded>
+ </fontFamily>
+ 
+<!-- <fontFamily name="TimeNewBlod">
+        Normal Arial Font
+      
+      <bold><![CDATA[fonts/TimesNewRoman/timesnewromanbold.ttf]]></bold>
+      
+        Is font is embedded in PDF
+        <pdfEmbedded><![CDATA[true]]></pdfEmbedded>
+ </fontFamily> -->
+
+ 
+ </fontFamilies>

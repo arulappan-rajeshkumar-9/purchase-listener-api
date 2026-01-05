@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	<property name="LOG_PATH" value="./logs" />
+	<property name="ARCHIVED_LOG_PATH" value="${LOG_PATH}/archived" />
+	<springProperty scope="context" name="APPLICATION_NAME"
+		source="spring.application.name" />
+	<!--  Configuration when the profile is dev  -->
+	<appender name="AccessFile"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_PATH}/${HOSTNAME}/${APPLICATION_NAME}-access.log</file>
+		<encoder>
+			<pattern>%msg%n</pattern>
+		</encoder>
+		<rollingPolicy
+			class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- Rollover every day. Max 30 files will be kept. Total archived
+			size will be 1 GB -->
+			<fileNamePattern>
+				${LOG_PATH}/${APPLICATION_NAME}-access.%d{yyyy-MM-dd}.%i.gz
+			</fileNamePattern>
+			<timeBasedFileNamingAndTriggeringPolicy
+				class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+				<maxFileSize>100MB</maxFileSize>
+			</timeBasedFileNamingAndTriggeringPolicy>
+			<maxHistory>30</maxHistory>
+			<totalSizeCap>1GB</totalSizeCap>
+		</rollingPolicy>
+	</appender>
+	<appender name="AuthenticationFile"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_PATH}/${HOSTNAME}/${APPLICATION_NAME}-authentication.log</file>
+		<encoder>
+			<pattern>%msg%n</pattern>
+		</encoder>
+		<rollingPolicy
+			class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- Rollover every day. Max 30 files will be kept. Total archived
+			size will be 1 GB -->
+			<fileNamePattern>
+				${LOG_PATH}/${APPLICATION_NAME}-authentication.%d{yyyy-MM-dd}.%i.gz
+			</fileNamePattern>
+			<timeBasedFileNamingAndTriggeringPolicy
+				class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+				<maxFileSize>100MB</maxFileSize>
+			</timeBasedFileNamingAndTriggeringPolicy>
+			<maxHistory>30</maxHistory>
+			<totalSizeCap>1GB</totalSizeCap>
+		</rollingPolicy>
+	</appender>
+	<appender name="RollingFile"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_PATH}/${HOSTNAME}/${APPLICATION_NAME}.log</file>
+		<encoder class="net.logstash.logback.encoder.LogstashEncoder" />
+		<rollingPolicy
+			class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!--  rollover every day. max 30 files it will keep. total archived
+			size will be 1 GB  -->
+			<fileNamePattern>
+				${LOG_PATH}/${APPLICATION_NAME}.%d{yyyy-MM-dd}.%i.gz</fileNamePattern>
+			<timeBasedFileNamingAndTriggeringPolicy
+				class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+				<maxFileSize>100MB</maxFileSize>
+			</timeBasedFileNamingAndTriggeringPolicy>
+			<maxHistory>30</maxHistory>
+			<totalSizeCap>1GB</totalSizeCap>
+		</rollingPolicy>
+	</appender>
+	<root level="info">
+		<appender-ref ref="RollingFile" />
+	</root>
+	<logger name="AccessLogger" level="INFO" additivity="false">
+		<appender-ref ref="AccessFile" />
+	</logger>
+	<logger name="AuthenticationLogger" level="INFO" additivity="false">
+		<appender-ref ref="AuthenticationFile" />
+	</logger>
+	<!--  LOG "com.sh.logging.app" at TRACE level  -->
+	<logger name="com.star.ig.auth" level="debug" additivity="false">
+		<appender-ref ref="RollingFile" />
+	</logger>
+	<logger name="com.star.ig.common" level="info" additivity="false">
+		<appender-ref ref="RollingFile" />
+	</logger>
+	<logger name="org.springframework.boot" level="info" additivity="false">
+		<appender-ref ref="RollingFile" />
+	</logger>
+	<logger name="org.hibernate" level="info" additivity="false">
+		<appender-ref ref="RollingFile" />
+	</logger>
+</configuration>
+
+###################################################################################################################
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+	<!-- Setting up log path and log file name -->
+	<property name="LOG_PATH" value="/home/purchase/purchase-listener/Logs" />
+	<property name="LOG_FILE_NAME" value="application_listener_logback" />
+
+	<!-- Setting up logging pattern for console logging -->
+	<appender name="ConsoleOutput"
+		class="ch.qos.logback.core.ConsoleAppender">
+		<layout class="ch.qos.logback.classic.PatternLayout">
+			<Pattern>
+				%d{dd-MM-yyyy HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n
+			</Pattern>
+		</layout>
+	</appender>
+
+	<!-- Setting the filename and logging pattern for log file -->
+	<appender name="LogFile"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_PATH}/${LOG_FILE_NAME}.log</file>
+		<encoder
+			class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<Pattern>%d{dd-MM-yyyy HH:mm:ss} [%thread] %-5level : %msg%n
+			</Pattern>
+		</encoder>
+		
+		<!-- Setting up a rolling policy with rolling done
+			daily and when file size is 10MB-->
+		<rollingPolicy
+			class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<fileNamePattern>${LOG_PATH}/archived/${LOG_FILE_NAME}-%d{dd-MM-yyyy}.%i.log.gz
+			</fileNamePattern>
+			<timeBasedFileNamingAndTriggeringPolicy
+				class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+				<maxFileSize>200MB</maxFileSize>
+			</timeBasedFileNamingAndTriggeringPolicy>
+		</rollingPolicy>
+	</appender>
+
+	<!-- Logging at INFO level -->
+	<root level="info">
+		<appender-ref ref="LogFile" />
+		<appender-ref ref="ConsoleOutput" />
+	</root>
+	
+	<!-- Logging at TRACE level -->
+	<logger name="com.log" level="trace" additivity="false">
+		<appender-ref ref="LogFile" />
+		<appender-ref ref="ConsoleOutput" />
+	</logger>
+	
+</configuration>

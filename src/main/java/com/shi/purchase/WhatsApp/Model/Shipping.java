@@ -1,0 +1,12 @@
+
+package com.shi.purchase.WhatsApp.Model;
+
+import lombok.Data;
+
+@Data
+public class Shipping {
+
+    public Integer offset;
+    public Integer value;
+
+}
